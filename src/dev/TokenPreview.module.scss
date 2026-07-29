@@ -1,0 +1,119 @@
+@use '../styles/mixins/type' as *;
+
+$type-tokens: 'display-hero', 'display-l', 'h1', 'h2', 'h3', 'h4', 'body-l', 'body-m', 'body-s', 'label', 'caption',
+  'data-lg', 'data-md', 'data-sm';
+
+.page {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-8) var(--container-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.pageTitle {
+  @include type('h1');
+  color: var(--text-primary);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sectionTitle {
+  @include type('h2');
+  color: var(--text-primary);
+}
+
+.swatchRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.swatchColor {
+  display: block;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.typeLabel {
+  @include type('caption');
+  color: var(--text-muted);
+  min-width: 160px;
+}
+
+.typeStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.typeSample {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.typeDefault {
+  color: var(--text-primary);
+}
+
+@each $token in $type-tokens {
+  .type-#{$token} {
+    @include type('#{$token}');
+    color: var(--text-primary);
+  }
+}
+
+.spaceStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.spaceRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.spaceBar {
+  display: block;
+  height: var(--space-4);
+  background: var(--accent-primary);
+  border-radius: var(--radius-xs);
+}
+
+.radiusBox,
+.glowBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 64px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  @include type('body-s');
+  color: var(--text-secondary);
+}
+
+.componentGrid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
