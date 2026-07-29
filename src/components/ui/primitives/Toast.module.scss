@@ -1,0 +1,109 @@
+@use '../../../styles/mixins/type' as *;
+@use '../../../styles/mixins/glow' as *;
+
+.toast {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 360px;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  box-shadow: var(--elevation-modal);
+
+  &.selected {
+    @include glow(teal, sm);
+  }
+
+  &.disabled {
+    opacity: 0.7;
+  }
+}
+
+.success {
+  border-color: var(--color-success);
+}
+
+.warning {
+  border-color: var(--color-warning);
+}
+
+.danger {
+  border-color: var(--color-danger);
+}
+
+.info {
+  border-color: var(--color-info);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: 50%;
+  background: var(--surface-card-hover);
+  @include type('data-sm');
+}
+
+.success .icon {
+  color: var(--color-success);
+}
+.warning .icon {
+  color: var(--color-warning);
+}
+.danger .icon {
+  color: var(--color-danger);
+}
+.info .icon {
+  color: var(--color-info);
+}
+
+.spinner {
+  display: block;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: toast-spin 0.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 1.5s;
+  }
+}
+
+@keyframes toast-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  @include type('h4');
+  color: var(--text-primary);
+}
+
+.description {
+  margin-top: var(--space-1);
+  @include type('body-s');
+  color: var(--text-secondary);
+}
+
+// Keeps the Button primitive's 44×44px touch target (Section 16).
+.closeButton {
+  padding: var(--space-1);
+  flex-shrink: 0;
+}

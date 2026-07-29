@@ -1,0 +1,73 @@
+@use '../../../styles/mixins/type' as *;
+@use '../../../styles/mixins/glow' as *;
+@use '../../../styles/mixins/focus-ring' as *;
+
+.tablist {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card-hover);
+
+  &.error {
+    border-color: var(--color-danger);
+  }
+
+  &.loading {
+    cursor: progress;
+  }
+
+  &.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding-inline: var(--space-4);
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  @include type('label');
+  @include focus-visible-ring;
+  transition:
+    background var(--motion-base) var(--ease-out),
+    color var(--motion-base) var(--ease-out),
+    box-shadow var(--motion-base) var(--ease-out);
+
+  &:hover:not(:disabled):not(.selected),
+  &[data-hovered='true']:not(:disabled):not(.selected) {
+    color: var(--text-primary);
+  }
+
+  &:active:not(:disabled),
+  &[data-pressed='true']:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+// BASE selected (default variant) — teal thumb, Section 11.4
+.tab.selected {
+  background: var(--color-teal-400);
+  color: var(--color-black-900);
+  @include glow(teal, sm);
+}
+
+// CX selected — magenta thumb, Section 11.4 / 3.4
+.cx .tab.selected {
+  background: var(--color-magenta-400);
+  color: var(--color-black-900);
+  @include glow(magenta, sm);
+}

@@ -1,0 +1,85 @@
+@use '../../../styles/mixins/type' as *;
+@use '../../../styles/mixins/glow' as *;
+@use '../../../styles/mixins/focus-ring' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  @include type('label');
+  transition:
+    border-color var(--motion-base) var(--ease-out),
+    background var(--motion-base) var(--ease-out),
+    box-shadow var(--motion-base) var(--ease-out),
+    opacity var(--motion-base) var(--ease-out);
+}
+
+// Generic tag — filled
+.tag {
+  background: var(--surface-card-hover);
+  color: var(--text-secondary);
+}
+
+// Generation badge — outline only, fill omitted (Section 11.11)
+.generation {
+  background: transparent;
+}
+
+.neutral {
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.teal {
+  border-color: var(--color-teal-400);
+  color: var(--color-teal-400);
+}
+
+.magenta {
+  border-color: var(--color-magenta-400);
+  color: var(--color-magenta-400);
+}
+
+.interactive {
+  cursor: pointer;
+  @include focus-visible-ring;
+
+  &:hover:not(:disabled),
+  &[data-hovered='true']:not(:disabled) {
+    border-color: var(--border-strong);
+  }
+
+  &:active:not(:disabled),
+  &[data-pressed='true']:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.selected {
+  background: var(--color-teal-400);
+  border-color: var(--color-teal-400);
+  color: var(--color-black-900);
+  @include glow(teal, sm);
+}
+
+.error {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.loading {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+[aria-disabled='true'].badge {
+  opacity: 0.4;
+}

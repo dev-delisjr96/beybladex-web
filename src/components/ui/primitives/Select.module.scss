@@ -1,0 +1,111 @@
+@use '../../../styles/mixins/type' as *;
+@use '../../../styles/mixins/glow' as *;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  @include type('label');
+  color: var(--text-secondary);
+}
+
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card-hover);
+  transition:
+    border-color var(--motion-base) var(--ease-out),
+    box-shadow var(--motion-base) var(--ease-out);
+
+  &:hover:not(.disabled),
+  &[data-hovered='true']:not(.disabled) {
+    border-color: var(--border-strong);
+  }
+
+  &:focus-within,
+  &[data-focused='true'] {
+    border-color: var(--border-accent-primary);
+    @include glow(teal, sm);
+  }
+
+  &.selected {
+    border-color: var(--border-accent-primary);
+  }
+
+  &.error {
+    border-color: var(--color-danger);
+  }
+
+  &.loading {
+    cursor: progress;
+  }
+
+  &.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    border-color: var(--border-strong);
+  }
+}
+
+.select {
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  border: none;
+  background: transparent;
+  outline: none;
+  padding-right: var(--space-6);
+  @include type('body-s');
+  color: var(--text-primary);
+
+  &:disabled {
+    color: var(--text-muted);
+    cursor: not-allowed;
+  }
+
+  &:invalid {
+    color: var(--text-muted);
+  }
+}
+
+.chevron,
+.spinner {
+  position: absolute;
+  right: var(--space-4);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 2px solid var(--text-muted);
+  border-top-color: transparent;
+  animation: select-spin 0.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 1.5s;
+  }
+}
+
+@keyframes select-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.errorMessage {
+  @include type('body-s');
+  color: var(--color-danger);
+}
