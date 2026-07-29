@@ -1,0 +1,11 @@
+// Elevation, Glow & Depth — Design System Section 6
+// Rule of thumb: hairline border = static structure; glow = interactive/live/attention state.
+:root {
+  --glow-teal-sm: 0 0 12px rgba(51, 231, 180, 0.35);
+  --glow-teal-md: 0 0 24px rgba(51, 231, 180, 0.45);
+  --glow-teal-lg: 0 0 48px rgba(51, 231, 180, 0.35);
+  --glow-magenta-sm: 0 0 12px rgba(214, 63, 178, 0.35);
+  --glow-magenta-md: 0 0 24px rgba(214, 63, 178, 0.45);
+  --elevation-modal: 0 20px 60px rgba(0, 0, 0, 0.6);
+  --elevation-card-rest: inset 0 0 0 1px var(--border-subtle);
+}

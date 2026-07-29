@@ -1,0 +1,13 @@
+@use 'sass:map';
+@use '../tokens/breakpoints' as bp;
+
+// @include respond(md) { ... } — min-width breakpoint mixin (Section 5.3).
+@mixin respond($breakpoint) {
+  @if not map.has-key(bp.$breakpoints, $breakpoint) {
+    @error 'Unknown breakpoint `#{$breakpoint}`. Expected one of #{map.keys(bp.$breakpoints)}.';
+  }
+
+  @media (min-width: map.get(bp.$breakpoints, $breakpoint)) {
+    @content;
+  }
+}

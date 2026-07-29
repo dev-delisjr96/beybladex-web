@@ -1,0 +1,11 @@
+// Responsive breakpoints — Design System Section 5.3
+// Build-time only: media queries can't consume CSS custom properties for
+// min-width, so this stays a Sass map consumed via mixins/_respond.scss.
+$breakpoints: (
+  xs: 0,
+  sm: 640px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+  xxl: 1536px,
+);

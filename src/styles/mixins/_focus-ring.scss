@@ -1,0 +1,10 @@
+// @include focus-visible-ring — Section 12 Focus-visible state: always
+// visible on keyboard focus, never `outline: none` without a replacement.
+@mixin focus-visible-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+
+  &:focus-visible {
+    outline-color: var(--accent-primary);
+  }
+}

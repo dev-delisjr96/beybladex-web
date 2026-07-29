@@ -1,0 +1,10 @@
+// Forwards every token partial so consumers can `@use '.../tokens' as *;`
+// for the breakpoints Sass map, or import this file once (e.g. from
+// global.scss) to emit all :root custom-property declarations.
+@forward 'colors';
+@forward 'typography';
+@forward 'spacing';
+@forward 'radius';
+@forward 'elevation';
+@forward 'motion';
+@forward 'breakpoints';

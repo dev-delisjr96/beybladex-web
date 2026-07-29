@@ -1,0 +1,61 @@
+// Color System — Design System Section 3
+// Dark-mode-only (Section 3.1): no light theme, no [data-theme] switch.
+:root {
+  // 3.2 Neutral scale
+  --color-black-950: #07080a;
+  --color-black-900: #0b0c0f;
+  --color-black-800: #121417;
+  --color-black-700: #17191d;
+  --color-black-600: #1e2126;
+  --color-black-500: #2a2d33;
+  --color-gray-400: #464a52;
+  --color-gray-300: #6b7078;
+  --color-gray-200: #9ba1ab;
+  --color-gray-100: #d3d6da;
+  --color-white: #f5f6f8;
+
+  // 3.3 Accent — Teal (Base Line / Primary)
+  --color-teal-100: #c7fbea;
+  --color-teal-300: #6ef0c6;
+  --color-teal-400: #33e7b4;
+  --color-teal-500: #21c89b;
+  --color-teal-600: #17a17d;
+  --color-teal-glow: rgba(51, 231, 180, 0.45);
+  --color-teal-glow-soft: rgba(51, 231, 180, 0.16);
+
+  // 3.4 Accent — Magenta (CX Line / Secondary)
+  --color-magenta-100: #f8d4ef;
+  --color-magenta-300: #e972ce;
+  --color-magenta-400: #d63fb2;
+  --color-magenta-500: #b12e93;
+  --color-magenta-600: #8a2274;
+  --color-magenta-glow: rgba(214, 63, 178, 0.45);
+  --color-magenta-glow-soft: rgba(214, 63, 178, 0.14);
+
+  // 3.5 Semantic colors (system states)
+  --color-success: var(--color-teal-400);
+  --color-warning: #f0b94a;
+  --color-danger: #e5525b;
+  --color-info: #4ea6e0;
+
+  // 3.7 Gradients
+  --gradient-cta: linear-gradient(180deg, #3ff2c4 0%, #22c89a 100%);
+  --gradient-hero-scrim: linear-gradient(180deg, rgba(11, 12, 15, 0) 0%, #0b0c0f 100%);
+  --gradient-section-label: linear-gradient(90deg, #3a3d42 0%, #26282c 100%);
+
+  // 3.6 Semantic surface mapping — components consume these, never the primitives above
+  --surface-page: var(--color-black-800);
+  --surface-card: var(--color-black-700);
+  --surface-card-hover: var(--color-black-600);
+  // black-950 @ 80% opacity (Section 6 modal scrim)
+  --surface-overlay: rgba(7, 8, 10, 0.8);
+  --border-subtle: var(--color-black-500);
+  --border-strong: var(--color-gray-400);
+  --border-accent-primary: var(--color-teal-400);
+  --border-accent-secondary: var(--color-magenta-400);
+  --text-primary: var(--color-white);
+  --text-secondary: var(--color-gray-200);
+  --text-muted: var(--color-gray-300);
+  --accent-primary: var(--color-teal-400);
+  --accent-secondary: var(--color-magenta-400);
+}

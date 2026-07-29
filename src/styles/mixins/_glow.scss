@@ -1,0 +1,5 @@
+// @include glow(teal, md) — applies the matching --glow-{color}-{size} token
+// as a box-shadow (Section 6). $color: teal | magenta. $size: sm | md | lg.
+@mixin glow($color, $size) {
+  box-shadow: var(--glow-#{$color}-#{$size});
+}

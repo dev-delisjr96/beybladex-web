@@ -1,0 +1,17 @@
+// @include type('label') — applies the full family/size/line/weight/
+// tracking/case group for a Section 4.2 type-scale token in one declaration
+// so component code never re-types individual --type-* custom properties.
+@mixin type($token) {
+  font-family: var(--type-#{$token}-family);
+  font-size: var(--type-#{$token}-size);
+  line-height: var(--type-#{$token}-line);
+  font-weight: var(--type-#{$token}-weight);
+  letter-spacing: var(--type-#{$token}-tracking);
+  text-transform: var(--type-#{$token}-transform);
+}
+
+// Section 2.6 / 4.3: stat values, scores, and percentages always render in
+// tabular numerals so columns of numbers align.
+@mixin tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

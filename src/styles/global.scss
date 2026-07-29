@@ -1,0 +1,73 @@
+@use './tokens';
+@use './mixins/type' as *;
+
+// Dark-mode-only (Section 3.1) — no light theme, no color-scheme toggle.
+:root {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  @include type('body-m');
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// 2.3 Uppercase is structural, not decorative: headings own their own
+// transform/tracking via the type tokens, never inherit browser defaults.
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+// Titillium Web ships without a dedicated bold face beyond SemiBold (600) —
+// used as the practical "bold" weight for inline emphasis in body copy.
+strong,
+b {
+  font-weight: 600;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+// 9.2 Decorative graphics are aria-hidden and must never receive focus.
+[aria-hidden='true'] {
+  pointer-events: none;
+}
+
+// 10: all non-essential motion collapses to its end-state instantly.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
