@@ -1,0 +1,1 @@
+// Centralized query key factory

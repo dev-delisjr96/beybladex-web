@@ -1,0 +1,1 @@
+// Undo-safe entry affordance

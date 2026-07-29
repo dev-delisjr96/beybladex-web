@@ -1,0 +1,1 @@
+// /profile/settings locale switch

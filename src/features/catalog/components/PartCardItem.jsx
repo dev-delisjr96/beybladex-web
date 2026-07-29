@@ -1,0 +1,1 @@
+// Single part summary card

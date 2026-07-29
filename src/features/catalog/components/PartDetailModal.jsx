@@ -1,0 +1,1 @@
+// Full part detail overlay

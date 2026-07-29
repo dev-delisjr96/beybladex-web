@@ -1,0 +1,1 @@
+// Traffic-light legality state

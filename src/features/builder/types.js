@@ -1,0 +1,1 @@
+// Build, Slot, GenerationType types
